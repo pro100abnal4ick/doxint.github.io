@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doxint Culture - DC</title>
+    <style>
+        /* Определение анимации для движения сетки (перспектива "заката") */
+        @keyframes perspective-move {
+            0% {
+                transform: perspective(300px) rotateX(60deg) translateY(0); 
+            }
+            100% {
+                transform: perspective(300px) rotateX(60deg) translateY(-100px);
+            }
+        }
+
+        /* Анимация для мерцания текста (черно-белая) */
+        @keyframes simple-flicker {
+            0%, 19%, 23%, 26%, 54%, 58%, 100% {
+                opacity: 1;
+                text-shadow: 0 0 5px #fff;
+            }
+            20%, 24%, 55% {
+                opacity: 0.5;
+                text-shadow: none;
+            }
+        }
+
+        /* -----------------------
+           Общие стили и РЕТРО ФОН
+           ----------------------- */
+        body {
+            background-color: #000000; 
+            color: #ffffff; 
+            font-family: 'Consolas', monospace; 
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            text-align: center; 
+            overflow: hidden; 
+            position: relative;
+        }
+
+        /* Контейнер для ретро-сетки */
+        .grid-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            perspective: 300px; 
+            pointer-events: none;
+            z-index: 1; 
+        }
+
+        /* Сетка - элемент, который будет двигаться и трансформироваться */
+        .perspective-grid {
+            position: absolute;
+            width: 100vw; 
+            height: 100vh; 
+            top: 50%; 
+            left: 0;
+            
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px; 
+            
+            transform-origin: top center; 
+            transform: perspective(300px) rotateX(60deg); 
+            
+            animation: perspective-move 4s linear infinite; 
+            will-change: transform; 
+        }
+
+        /* -----------------------
+           Основное содержимое
+           ----------------------- */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            z-index: 10; 
+        }
+
+        /* Стили для ссылок (черно-белые) */
+        a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: #888888; 
+        }
+
+        /* Логотип */
+        .logo-area {
+            margin-bottom: 50px; 
+            display: block; 
+        }
+
+        .logo {
+            max-width: 150px; 
+            height: auto;
+            display: block; 
+            /* Удалено: filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.7)); */
+        }
+
+        /* -----------------------
+           Стиль для "DC"
+           ----------------------- */
+        .tag-line {
+            font-size: 4em; 
+            font-weight: bold;
+            margin: 10px 0 100px 0; 
+            display: block; 
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+        }
+
+        /* -----------------------
+           Динамичный нижний текст
+           ----------------------- */
+        .footer-text-wrapper {
+            cursor: pointer; 
+            position: absolute; 
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .footer-text {
+            font-size: 1.1em;
+            font-weight: bold;
+            letter-spacing: 2px;
+            animation: simple-flicker 4s linear infinite; 
+            color: #ffffff; 
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-container">
+        <div class="perspective-grid"></div>
+    </div>
+
+    <div class="container">
+        
+        <a href="https://t.me/dox1nt" target="_blank" class="logo-area">
+            <img src="logo.png" alt="Doxint Culture Logo" class="logo">
+        </a>
+        
+        <a href="https://t.me/dox1nt" target="_blank" class="tag-line">
+            DC
+        </a>
+        
+        <a href="#" class="footer-text-wrapper">
+            <p class="footer-text">We Are Doxint Culture.</p>
+        </a>
+    </div>
+</body>
+</html>
